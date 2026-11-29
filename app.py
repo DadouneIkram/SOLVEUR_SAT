@@ -59,8 +59,8 @@ st.markdown("""
 #  OUTILS
 # =============================================================================
 EXEMPLES = {
-    "Exemple du tableau (Rania)": "p cnf 7 5\n1 3 4 0\n-4 5 0\n-4 6 0\n-5 -6 1 0\n2 7 0",
-    "La soirée (Ali, Sara, Yanis, Lina)": "p cnf 4 4\n1 2 0\n-1 3 0\n-1 -3 0\n-2 4 0",
+    "Exemple du tableau": "p cnf 7 5\n1 3 4 0\n-4 5 0\n-4 6 0\n-5 -6 1 0\n2 7 0",
+    "Soirée 1 : Ali, Bob, Chloé (SAT)": "p cnf 3 3\n1 2 0\n-1 -3 0\n3 0",
     "Formule insatisfiable": "p cnf 2 3\n1 0\n-1 2 0\n-2 0",
 }
 
