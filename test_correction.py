@@ -11,8 +11,8 @@ def force_brute(n, clauses):
     for valeurs in itertools.product([False, True], repeat=n):
         modele = {v + 1: valeurs[v] for v in range(n)}
         if verifier(clauses, modele):
-            return True          # une combinaison marche : SAT
-    return False                 # aucune ne marche : UNSAT
+            return True          # une combinaison marche SAT
+    return False                 # aucune ne marche UNSAT
 
 
 rng = random.Random(0)
