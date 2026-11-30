@@ -50,14 +50,12 @@ st.markdown("""
 <div class="hero">
   <h1>🧩 Mini solveur SAT</h1>
   <p>De DPLL à CDCL : comment les solveurs modernes apprennent de leurs erreurs.</p>
-  <span class="tag">Ikram Dadoune</span><span class="tag">Rania Debbihi</span>
+  <span class="tag">Ikram Dadoune</span><span class="tag">Fatiha Debbihi</span>
   <span class="tag">Exposé du 1er décembre 2026</span>
 </div>
 """, unsafe_allow_html=True)
 
-# =============================================================================
-#  OUTILS
-# =============================================================================
+
 EXEMPLES = {
     "Exemple du tableau": "p cnf 7 5\n1 3 4 0\n-4 5 0\n-4 6 0\n-5 -6 1 0\n2 7 0",
     "Soirée 1 : Ali, Bob, Chloé (SAT)": "p cnf 3 3\n1 2 0\n-1 -3 0\n3 0",
@@ -96,7 +94,7 @@ def afficher_solution(modele, n, clauses):
         return
     for v in range(1, n + 1):
         modele.setdefault(v, False)
-    st.success(f"**SATISFIABLE** — solution vérifiée : {verifier(clauses, modele)}", icon="✅")
+    st.success(f"**SATISFIABLE** - solution vérifiée : {verifier(clauses, modele)}", icon="✅")
     puces = "".join(f'<span class="puce {"vrai" if modele[v] else "faux"}">x{v} = {int(modele[v])}</span>'
                     for v in range(1, n + 1))
     st.markdown(puces, unsafe_allow_html=True)
@@ -122,9 +120,7 @@ def afficher_trace(lignes):
     st.markdown(f'<div class="trace">{"".join(morceaux)}</div>', unsafe_allow_html=True)
 
 
-# =============================================================================
-#  BARRE LATÉRALE : LA FORMULE
-# =============================================================================
+
 with st.sidebar:
     st.header("📝 La formule")
     choix = st.selectbox("Choisir un exemple", list(EXEMPLES.keys()))
@@ -146,12 +142,10 @@ with st.sidebar:
     vsids = st.toggle("VSIDS (choix des variables)", value=True)
     redemarrages = st.toggle("Redémarrages", value=True)
 
-# =============================================================================
-#  LES ONGLETS
-# =============================================================================
+
 onglet1, onglet2, onglet3 = st.tabs(["⚔️  DPLL contre CDCL", "📈  Grosses formules", "🔢  Sudoku"])
 
-# ----------------------------------------------------------- ONGLET 1 : DUEL
+#ONGLET 1 : DUEL
 with onglet1:
     st.write("On résout **la même formule** avec les deux algorithmes, côte à côte.")
     if st.button("▶  Résoudre avec les deux", type="primary"):
@@ -194,7 +188,7 @@ with onglet1:
         if len(solveur.trace) > 300:
             st.caption(f"(trace coupée : {len(solveur.trace)} lignes au total)")
 
-# -------------------------------------------------- ONGLET 2 : COMPARAISON
+#ONGLET 2 : COMPARAISON
 with onglet2:
     def generer_3sat(nb_var, graine):
         """Formule 3-SAT au hasard : 4,26 × n règles de 3 littéraux."""
@@ -256,7 +250,7 @@ with onglet2:
             st.dataframe(tableau.style.format("{:.3f}", subset=["Temps (s)"])
                          .format("{:.0f}", subset=["Conflits"]), width="stretch")
 
-# ------------------------------------------------------- ONGLET 3 : SUDOKU
+#ONGLET 3 : SUDOKU
 with onglet3:
     SUDOKU = """1 0 0 0 0 7 0 9 0
 0 3 0 0 2 0 0 0 8

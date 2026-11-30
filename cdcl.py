@@ -27,7 +27,7 @@ class CDCL:
         self.avec_trace = avec_trace
         self.trace = []
 
-    # ---------------------------------------------------------------- le cahier
+    # juste l'explication d'algo
     def noter(self, texte):
         if self.avec_trace:
             self.trace.append("      " * self.niveau_actuel + texte)
@@ -36,8 +36,8 @@ class CDCL:
         """Est-ce que ce littéral est vrai, faux, ou pas encore connu ?"""
         v = self.valeur[abs(lit)]
         if v is None:
-            return None
-        return v if lit > 0 else not v
+            return None #pas encore décidé
+        return v if lit > 0 else not v #positif v , neg non v
 
     def affecter(self, lit, raison):
         """On note dans le cahier : lit devient vrai."""
@@ -47,10 +47,11 @@ class CDCL:
         self.raison[v] = raison
         self.trail.append(lit)
 
+    # affichage
     def texte_clause(self, i):
         return "(" + " ∨ ".join(nom(l) for l in self.clauses[i]) + ")"
 
-    # ------------------------------------------------------------- propagation
+    # propagation
     def propager(self):
         """Applique toutes les obligations. Renvoie le numéro de la règle en conflit, ou None."""
         change = True
@@ -77,7 +78,7 @@ class CDCL:
                     change = True
         return None
 
-    # ------------------------------------------------------ analyse du conflit
+    # analyse du conflit
     def analyser(self, i):
         """Remonte les raisons du conflit jusqu'au 1er UIP.
         Renvoie (règle apprise, niveau où revenir)."""
@@ -115,7 +116,7 @@ class CDCL:
                    f"  →  retour au niveau {niveau_retour}")
         return appris, niveau_retour
 
-    # ------------------------------------------------------------ retour arrière
+    # retour arrière
     def retour_arriere(self, niveau):
         """Efface tout ce qui a été fait après le niveau donné."""
         if self.niveau_actuel <= niveau:
@@ -131,7 +132,7 @@ class CDCL:
         del self.debut_niveau[niveau:]
         self.niveau_actuel = niveau
 
-    # ------------------------------------------------------------------- VSIDS
+    # VSIDS
     def augmenter(self, v):
         self.activite[v] += self.bonus
         if self.activite[v] > 1e100:           # éviter des nombres trop grands
@@ -147,14 +148,14 @@ class CDCL:
             return max(libres, key=lambda v: self.activite[v])   # la plus "à problème"
         return libres[0]                                          # sinon la première
 
-    # ------------------------------------------------------- la boucle principale
+    # la boucle principale
     def resoudre(self):
         limite = 100          # nombre de conflits avant un redémarrage
         depuis = 0
         while True:
             i = self.propager()
 
-            if i is not None:                              # ---- CONFLIT
+            if i is not None:                              #  CONFLIT
                 self.stats["conflits"] += 1
                 depuis += 1
                 self.noter(f"CONFLIT sur c{i + 1} {self.texte_clause(i)}")
@@ -175,7 +176,7 @@ class CDCL:
                     depuis = 0
                     limite = int(limite * 1.5)
 
-            else:                                          # ---- PAS DE CONFLIT
+            else:                                          #  PAS DE CONFLIT
                 v = self.choisir()
                 if v is None:
                     return {u: self.valeur[u] for u in range(1, self.n + 1)}
