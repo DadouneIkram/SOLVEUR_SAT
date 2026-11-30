@@ -51,7 +51,7 @@ st.markdown("""
   <h1>🧩 Mini solveur SAT</h1>
   <p>De DPLL à CDCL : comment les solveurs modernes apprennent de leurs erreurs.</p>
   <span class="tag">Ikram Dadoune</span><span class="tag">Fatiha Debbihi</span>
-  <span class="tag">Exposé du 1er décembre 2026</span>
+  
 </div>
 """, unsafe_allow_html=True)
 
